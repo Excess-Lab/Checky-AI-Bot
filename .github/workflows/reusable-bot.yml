@@ -1,4 +1,3 @@
-
 name: Checky Reusable Workflow
 
 on:
@@ -160,16 +159,6 @@ jobs:
                 `Checky: unauthorized author association: ${association}`
               );
               return;
-            }
-
-            if (isIssueComment) {
-              const commentBody =
-                payload.comment?.body || '';
-
-              if (!/(^|\W)(checky|чекки)(\W|$)/i.test(commentBody)) {
-                core.info('Checky: no explicit mention.');
-                return;
-              }
             }
 
             const issueNumber = target.number;
