@@ -154,17 +154,20 @@ jobs:
               return;
             }
 
-            if (!['OWNER', 'MEMBER'].includes(association)) {
+            // Explicitly trust the organization owner. GitHub's
+            // author_association can still be CONTRIBUTOR for an org owner.
+            const OWNER_GITHUB_LOGIN = 'sharyzadizain';
+            const isOwner = actor.login.toLowerCase() === OWNER_GITHUB_LOGIN;
+
+            if (!isOwner && !['OWNER', 'MEMBER'].includes(association)) {
               core.info(
-                `Checky: unauthorized author association: ${association}`
+                `Checky: unauthorized actor ${actor.login} with author association: ${association}`
               );
               return;
             }
 
             // The repository owner always receives Russian responses.
             // Other users receive responses in the language of their message.
-            const OWNER_GITHUB_LOGIN = 'sharyzadizain';
-            const isOwner = actor.login.toLowerCase() === OWNER_GITHUB_LOGIN;
             const languageSource = isIssueComment
               ? (payload.comment?.body || '')
               : [target.title || '', target.body || ''].join('\\n');
