@@ -1,0 +1,48 @@
+name: Reusable Bot
+
+on:
+  workflow_call:
+    inputs:
+      python-version:
+        description: Python version used to run the bot
+        required: false
+        type: string
+        default: "3.12"
+      bot-module:
+        description: Python module containing the bot entry point
+        required: false
+        type: string
+        default: "bot"
+    secrets:
+      BOT_TOKEN:
+        description: Token used by the bot
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ inputs.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then
+            python -m pip install -r requirements.txt
+          fi
+
+      - name: Run bot
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+        run: python -m ${{ inputs.bot-module }}
