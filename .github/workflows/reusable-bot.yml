@@ -574,12 +574,6 @@ jobs:
             // --------------------------------------------------
 
             async function requestGroq(messages) {
-              core.info(
-                'Checky: mandatory initial cooldown: 63 seconds.'
-              );
-
-              await sleep(INITIAL_COOLDOWN_MS);
-
               for (
                 let attempt = 1;
                 attempt <= MAX_ATTEMPTS;
@@ -706,6 +700,9 @@ jobs:
             // --------------------------------------------------
             // call Groq
             // --------------------------------------------------
+
+            core.info('Checky: mandatory initial cooldown: 63 seconds.');
+            await sleep(INITIAL_COOLDOWN_MS);
 
             const groqResult = await requestGroq([
               { role: 'system', content: systemPrompt },
